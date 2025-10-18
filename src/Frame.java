@@ -12,15 +12,14 @@ import javax.swing.JPanel;
 
 import javax.swing.Timer;
 
-public class Frame { /* implements actions listener allows us to do stuff with the buttons */
-    JFrame frame = new JFrame("Pomodoro"); // makes frame + Title -- Main frame where everythings gnna be
+public class Frame {
+    JFrame frame = new JFrame("Pomodoro");
     JLabel pomodoroLabel = new JLabel("POMODORO");
     JLabel timeLabel = new JLabel("25:00");
     JLabel loopsLabel = new JLabel("#1");
     JPanel buttonPanel = new JPanel();
 
     JButton startTimer = new JButton("Start");
-    //JButton pauseTimer = new JButton("Pause");
     JButton endTimer = new JButton("End");
 
     Color redMain= new Color(0x842A3B);
@@ -49,26 +48,26 @@ public class Frame { /* implements actions listener allows us to do stuff with t
 
         
         /* ESTABLISHING FRAME STUFF -- START */
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // makes frame ACTUALLY close instead of hide
-        frame.setSize(500,400); // sets x and y dimension for frame
-        frame.setResizable(false); // cant be resized EVER
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(500,400); 
+        frame.setResizable(false); 
         frame.getContentPane().setBackground(redMain); /* settign BG color to red :DD */
         frame.setLayout(null); //  with a null layout manager, you have to set the bounds of everyuthing you add </3
         frame.setAlwaysOnTop(true);
         
 
         ImageIcon img = new ImageIcon(getClass().getResource("/pomodoro.png")); // loads image -- just "CAT.png" doesnt work </3
-        frame.setIconImage(img.getImage()); // sets image as the icon
+        frame.setIconImage(img.getImage()); 
         /* ESTABLISHING FRAME STUFF -- END */
 
         /* LABEL STUFFFF */
         frame.add(pomodoroLabel);
-        pomodoroLabel.setForeground(redText); // Sets text color rto yellow
-        pomodoroLabel.setVerticalAlignment(JLabel.TOP); /* These set position */
+        pomodoroLabel.setForeground(redText); 
+        pomodoroLabel.setVerticalAlignment(JLabel.TOP); 
         pomodoroLabel.setHorizontalAlignment(JLabel.CENTER);
         pomodoroLabel.setFont(titleFont);
 
-        pomodoroLabel.setBounds(0,20,500, 50); // setting where the label will be visible
+        pomodoroLabel.setBounds(0,20,500, 50); 
         
         frame.add(timeLabel);
         timeLabel.setForeground(Color.WHITE);
@@ -89,7 +88,7 @@ public class Frame { /* implements actions listener allows us to do stuff with t
         buttonPanel.setBackground(redBlock);
         buttonPanel.setBounds(0, 280, 500, 100);
         frame.add(buttonPanel);
-        /* PANEL STUFFFF */
+        /* PANEL STUFFFF -- END */
         
         buttonPanel.add(startTimer);
         buttonPanel.add(endTimer);
@@ -98,7 +97,7 @@ public class Frame { /* implements actions listener allows us to do stuff with t
         startTimer.setBorder(BorderFactory.createEmptyBorder(10,0,10,10));
         startTimer.setContentAreaFilled(false);
         startTimer.setForeground(redText);
-        endTimer.setFocusable(false); // gets rid of lil box
+        endTimer.setFocusable(false);
         endTimer.setFont(buttonFont);
         endTimer.setFont(buttonFont);
         endTimer.setBorder(BorderFactory.createEmptyBorder(10,10,10,0));
@@ -136,7 +135,7 @@ public class Frame { /* implements actions listener allows us to do stuff with t
             ended = true;
             System.err.println("Ending Timer!" + ended);
             startTimer.setText("Start");
-            startTimer.setEnabled(true); // Disables a button
+            startTimer.setEnabled(true);
             endTimer.setEnabled(false);
             timer.stop();
             secsLeft = 0;
@@ -162,7 +161,6 @@ public class Frame { /* implements actions listener allows us to do stuff with t
                     loops++;
                     timeLabel.setText("05:00");
                     this.setGreen();
-                    // loops--;
                     secsLeft=defTimeRest;
                 // IF we're working and we dont have another round, end the timer.
                 } else if (workPhase) {
@@ -224,17 +222,3 @@ public class Frame { /* implements actions listener allows us to do stuff with t
 
     }
 }
-/*
- * Learned:
- * -    How to create attributes like Labels, Panels, Frames, Icons/Images
- * -    How to set up a frame
- *          frame.setSize(x, y); -- to set the size of the frame
- *          frame.setDefaultCloseOperation(JFrame.CLOSE_ON_EXIT) -- to make its actually close
- *          Setting up BG color, frame icon, etc.
- * -    How to edit labels       
- *          JLabel.setVerticalAlignment/setHorizontalAlignment to set alignment on page
- *          adjust icons and text within a label
- *          adjust the text color (foreground) and font within a label
- *          + icon size is adjusted by text Size
- * 
- */
